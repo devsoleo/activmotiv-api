@@ -65,6 +65,7 @@ router.put('/device', authenticateToken, async (req, res) => {
 
     return res.sendStatus(200)
   } catch (err) {
+    await client.query('ROLLBACK').catch(() => {})
     logger.error("Error :", err)
     return res.sendStatus(500)
   } finally {
